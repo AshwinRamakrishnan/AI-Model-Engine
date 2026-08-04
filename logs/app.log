@@ -1173,3 +1173,71 @@ but the actual MD5 checksum of the downloaded contents was:
 [2026-08-04 15:28:42] [INFO] [app:60] GET /static/images/target_distribution.png - 200 (2.05 ms)
 [2026-08-04 15:28:42] [INFO] [app:60] GET /static/images/target_distribution.png - 200 (2.05 ms)
 [2026-08-04 15:28:42] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:28:42] "GET /static/images/target_distribution.png?t=1785837519488 HTTP/1.1" 200 -
+[2026-08-04 15:34:07] [INFO] [utils.dependency_check:58] All required dependencies are verified and available.
+[2026-08-04 15:34:07] [INFO] [werkzeug:97] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.184.37.154:5000
+[2026-08-04 15:34:07] [INFO] [werkzeug:97] [33mPress CTRL+C to quit[0m
+[2026-08-04 15:34:07] [INFO] [werkzeug:97]  * Restarting with stat
+[2026-08-04 15:34:16] [INFO] [app:39] Starting Flask AI Web Application in 'development' mode...
+[2026-08-04 15:34:16] [INFO] [app:39] Starting Flask AI Web Application in 'development' mode...
+[2026-08-04 15:34:18] [INFO] [utils.dependency_check:58] All required dependencies are verified and available.
+[2026-08-04 15:34:18] [INFO] [app:66] Triggering non-blocking background dataset discovery & ML model initialization...
+[2026-08-04 15:34:18] [INFO] [app:66] Triggering non-blocking background dataset discovery & ML model initialization...
+[2026-08-04 15:34:18] [INFO] [services.model_service:57] Executing Model Service Pipeline...
+[2026-08-04 15:34:18] [INFO] [services.model_service:50] Background thread launched for non-blocking ML pipeline initialization.
+[2026-08-04 15:34:18] [INFO] [dataset_loader:220] Initializing Dataset Auto-Discovery...
+[2026-08-04 15:34:18] [INFO] [dataset_loader:62] Initiating KaggleHub download for handle: 'pilkwang/rogii-model-package'
+[2026-08-04 15:34:18] [WARNING] [werkzeug:97]  * Debugger is active!
+[2026-08-04 15:34:18] [INFO] [werkzeug:97]  * Debugger PIN: 992-277-939
+[2026-08-04 15:34:21] [INFO] [dataset_loader:64] KaggleHub dataset path returned: C:\Users\Radha Ravichandran\.cache\kagglehub\datasets\pilkwang\rogii-model-package\versions\9
+[2026-08-04 15:34:21] [INFO] [dataset_loader:199] Evaluating dataset candidate: train_gt.parquet (48454126 bytes, format: .parquet)
+[2026-08-04 15:34:23] [INFO] [dataset_loader:202] Successfully validated largest usable dataset: train_gt.parquet
+[2026-08-04 15:34:24] [INFO] [dataset_loader:287] Dataset successfully loaded: 'train_gt.parquet' (3783989 rows, 7 cols)
+[2026-08-04 15:34:27] [INFO] [services.chart_service:105] Heatmap saved: static\images\correlation_heatmap.png
+[2026-08-04 15:34:28] [INFO] [services.chart_service:175] Distribution saved: static\images\target_distribution.png
+[2026-08-04 15:34:29] [INFO] [services.chart_service:226] Feature importance saved: static\images\feature_importance.png
+[2026-08-04 15:34:29] [INFO] [services.model_service:83] Model Service Pipeline initialization completed successfully.
+[2026-08-04 15:36:11] [INFO] [app:60] GET / - 200 (262.02 ms)
+[2026-08-04 15:36:11] [INFO] [app:60] GET / - 200 (262.02 ms)
+[2026-08-04 15:36:11] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:11] "GET / HTTP/1.1" 200 -
+[2026-08-04 15:36:12] [INFO] [app:60] GET /static/js/pro.js - 200 (240.58 ms)
+[2026-08-04 15:36:12] [INFO] [app:60] GET /static/js/pro.js - 200 (240.58 ms)
+[2026-08-04 15:36:12] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:12] "GET /static/js/pro.js HTTP/1.1" 200 -
+[2026-08-04 15:36:12] [INFO] [app:60] GET /static/css/pro.css - 200 (238.16 ms)
+[2026-08-04 15:36:12] [INFO] [app:60] GET /static/css/pro.css - 200 (238.16 ms)
+[2026-08-04 15:36:12] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:12] "GET /static/css/pro.css HTTP/1.1" 200 -
+[2026-08-04 15:36:15] [INFO] [app:60] GET /api/status - 200 (4.72 ms)
+[2026-08-04 15:36:15] [INFO] [app:60] GET /api/status - 200 (4.72 ms)
+[2026-08-04 15:36:15] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:15] "GET /api/status HTTP/1.1" 200 -
+[2026-08-04 15:36:15] [INFO] [app:60] GET /api/uploads - 200 (4.36 ms)
+[2026-08-04 15:36:15] [INFO] [app:60] GET /api/uploads - 200 (4.36 ms)
+[2026-08-04 15:36:15] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:15] "GET /api/uploads HTTP/1.1" 200 -
+[2026-08-04 15:36:15] [INFO] [app:60] GET /static/images/target_distribution.png - 200 (42.29 ms)
+[2026-08-04 15:36:15] [INFO] [app:60] GET /static/images/target_distribution.png - 200 (42.29 ms)
+[2026-08-04 15:36:15] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:15] "GET /static/images/target_distribution.png?t=1785837975096 HTTP/1.1" 200 -
+[2026-08-04 15:36:15] [INFO] [app:60] GET /static/images/correlation_heatmap.png - 200 (59.04 ms)
+[2026-08-04 15:36:15] [INFO] [app:60] GET /static/images/correlation_heatmap.png - 200 (59.04 ms)
+[2026-08-04 15:36:15] [INFO] [app:60] GET /static/images/feature_importance.png - 200 (46.61 ms)
+[2026-08-04 15:36:15] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:15] "GET /static/images/correlation_heatmap.png?t=1785837975095 HTTP/1.1" 200 -
+[2026-08-04 15:36:15] [INFO] [app:60] GET /static/images/feature_importance.png - 200 (46.61 ms)
+[2026-08-04 15:36:15] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:15] "GET /static/images/feature_importance.png?t=1785837975096 HTTP/1.1" 200 -
+[2026-08-04 15:36:18] [INFO] [app:60] GET /api/uploads - 200 (0.41 ms)
+[2026-08-04 15:36:18] [INFO] [app:60] GET /api/uploads - 200 (0.41 ms)
+[2026-08-04 15:36:18] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:18] "GET /api/uploads HTTP/1.1" 200 -
+[2026-08-04 15:36:22] [INFO] [app:60] GET /api/model - 200 (0.31 ms)
+[2026-08-04 15:36:22] [INFO] [app:60] GET /api/model - 200 (0.31 ms)
+[2026-08-04 15:36:22] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:22] "GET /api/model HTTP/1.1" 200 -
+[2026-08-04 15:36:22] [INFO] [app:60] GET /static/images/correlation_heatmap.png - 200 (1.65 ms)
+[2026-08-04 15:36:22] [INFO] [app:60] GET /static/images/correlation_heatmap.png - 200 (1.65 ms)
+[2026-08-04 15:36:22] [INFO] [app:60] GET /static/images/target_distribution.png - 200 (5.58 ms)
+[2026-08-04 15:36:22] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:22] "GET /static/images/correlation_heatmap.png?t=1785837982841 HTTP/1.1" 200 -
+[2026-08-04 15:36:22] [INFO] [app:60] GET /static/images/target_distribution.png - 200 (5.58 ms)
+[2026-08-04 15:36:22] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:22] "GET /static/images/target_distribution.png?t=1785837982841 HTTP/1.1" 200 -
+[2026-08-04 15:36:22] [INFO] [app:60] GET /static/images/feature_importance.png - 200 (1.23 ms)
+[2026-08-04 15:36:22] [INFO] [app:60] GET /static/images/feature_importance.png - 200 (1.23 ms)
+[2026-08-04 15:36:22] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:22] "GET /static/images/feature_importance.png?t=1785837982841 HTTP/1.1" 200 -
+[2026-08-04 15:36:23] [INFO] [app:60] GET /api/logs - 200 (138.49 ms)
+[2026-08-04 15:36:23] [INFO] [app:60] GET /api/logs - 200 (138.49 ms)
+[2026-08-04 15:36:23] [INFO] [werkzeug:97] 127.0.0.1 - - [04/Aug/2026 15:36:23] "GET /api/logs HTTP/1.1" 200 -
