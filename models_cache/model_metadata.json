@@ -1,0 +1,28 @@
+{
+  "task_type": "regression",
+  "target_column": "target_tvt",
+  "feature_columns": [
+    "id",
+    "well_id",
+    "row_index",
+    "MD",
+    "last_known_TVT",
+    "target_delta_from_last_known"
+  ],
+  "metrics": {
+    "r2_score": 1.0,
+    "mse": 3.2936,
+    "rmse": 1.8148,
+    "samples_trained": 20000,
+    "samples_tested": 5000
+  },
+  "feature_importances": {
+    "id": 0.0001,
+    "well_id": 0.0001,
+    "row_index": 0.0,
+    "MD": 0.0,
+    "last_known_TVT": 0.9994,
+    "target_delta_from_last_known": 0.0004
+  },
+  "is_trained": true
+}

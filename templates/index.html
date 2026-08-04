@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Model Engine — ML Analytics Dashboard">
+  <title>AI Model Engine — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pro.css') }}">
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__logo">
+    <i class="fa-solid fa-brain sidebar__logo-icon"></i>
+    <div>
+      <div class="sidebar__logo-name">AI Model Engine</div>
+      <div class="sidebar__logo-sub">Analytics Dashboard</div>
+    </div>
+  </div>
+
+  <nav class="sidebar__nav">
+    <div class="nav-group-label">MAIN</div>
+    <button class="nav-link active" data-section="dashboard">
+      <i class="fa-solid fa-chart-pie"></i> Overview
+    </button>
+    <button class="nav-link" data-section="dataset">
+      <i class="fa-solid fa-database"></i> Dataset
+    </button>
+    <button class="nav-link" data-section="model">
+      <i class="fa-solid fa-microchip"></i> Model
+    </button>
+    <div class="nav-group-label" style="margin-top:1rem;">TOOLS</div>
+    <button class="nav-link" data-section="predict">
+      <i class="fa-solid fa-wand-magic-sparkles"></i> Predict
+    </button>
+    <button class="nav-link" data-section="charts">
+      <i class="fa-solid fa-chart-area"></i> Charts
+    </button>
+    <button class="nav-link" data-section="logs">
+      <i class="fa-solid fa-terminal"></i> Logs
+    </button>
+  </nav>
+
+  <div class="sidebar__status">
+    <div class="status-dot" id="sidebar-dot"></div>
+    <span class="sidebar__status-text" id="sidebar-status">Connecting…</span>
+  </div>
+</aside>
+
+<!-- ── TOPBAR ── -->
+<header class="topbar">
+  <div class="topbar__left">
+    <h1 class="topbar__title" id="page-title">Overview</h1>
+  </div>
+  <div class="topbar__right">
+    <div class="topbar__dataset" id="topbar-dataset">
+      <i class="fa-solid fa-database"></i>
+      <span id="topbar-ds-name">Loading…</span>
+    </div>
+    <div class="badge" id="topbar-badge">Initialising</div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- ════════ OVERVIEW ════════ -->
+  <section class="section active" id="section-dashboard">
+
+    <!-- KPI Row -->
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-card__top">
+          <span class="kpi-card__label">Total Rows</span>
+          <span class="kpi-card__icon kpi-card__icon--blue"><i class="fa-solid fa-table-rows"></i></span>
+        </div>
+        <div class="kpi-card__value" id="kpi-rows">—</div>
+        <div class="kpi-card__sub">Dataset records</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__top">
+          <span class="kpi-card__label">Columns</span>
+          <span class="kpi-card__icon kpi-card__icon--indigo"><i class="fa-solid fa-table-columns"></i></span>
+        </div>
+        <div class="kpi-card__value" id="kpi-cols">—</div>
+        <div class="kpi-card__sub">Feature dimensions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__top">
+          <span class="kpi-card__label">Memory Usage</span>
+          <span class="kpi-card__icon kpi-card__icon--slate"><i class="fa-solid fa-memory"></i></span>
+        </div>
+        <div class="kpi-card__value" id="kpi-mem">—</div>
+        <div class="kpi-card__sub">Loaded in RAM</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__top">
+          <span class="kpi-card__label">Missing Values</span>
+          <span class="kpi-card__icon kpi-card__icon--amber"><i class="fa-solid fa-circle-exclamation"></i></span>
+        </div>
+        <div class="kpi-card__value" id="kpi-missing">—</div>
+        <div class="kpi-card__sub">Null / NaN cells</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__top">
+          <span class="kpi-card__label">Accuracy</span>
+          <span class="kpi-card__icon kpi-card__icon--green"><i class="fa-solid fa-check-circle"></i></span>
+        </div>
+        <div class="kpi-card__value" id="kpi-accuracy">—</div>
+        <div class="kpi-card__sub" id="kpi-task">Model metric</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__top">
+          <span class="kpi-card__label">Precision / R²</span>
+          <span class="kpi-card__icon kpi-card__icon--rose"><i class="fa-solid fa-bullseye"></i></span>
+        </div>
+        <div class="kpi-card__value" id="kpi-precision">—</div>
+        <div class="kpi-card__sub">Secondary metric</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Feature Correlation Heatmap</h2>
+          <button class="btn-icon" id="btn-regen-heat" title="Regenerate">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+        </div>
+        <div class="chart-box" id="wrap-heatmap">
+          <div class="skeleton-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Target Distribution</h2>
+          <button class="btn-icon" id="btn-regen-dist" title="Regenerate">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+        </div>
+        <div class="chart-box" id="wrap-dist">
+          <div class="skeleton-chart"></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════ DATASET ════════ -->
+  <section class="section" id="section-dataset">
+
+    <!-- Upload -->
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Upload Dataset</h2>
+        <div class="tag-row">
+          <span class="tag">CSV</span>
+          <span class="tag">Parquet</span>
+          <span class="tag">XLSX</span>
+          <span class="tag">JSON</span>
+        </div>
+      </div>
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept=".csv,.parquet,.xlsx,.xls,.json" hidden>
+        <div id="drop-inner">
+          <i class="fa-solid fa-cloud-arrow-up drop-zone__icon"></i>
+          <p class="drop-zone__title">Drag & drop your file here</p>
+          <p class="drop-zone__sub">or <button class="link-btn" onclick="document.getElementById('file-input').click()">browse</button> to select</p>
+          <p class="drop-zone__hint">Maximum 500 MB · CSV, Parquet, Excel, JSON</p>
+        </div>
+        <div class="upload-progress hidden" id="upload-progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+      </div>
+      <div id="prev-uploads"></div>
+    </div>
+
+    <!-- Dataset Info Table -->
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Active Dataset</h2>
+        <span class="badge badge--green" id="ds-status-badge">—</span>
+      </div>
+      <table class="info-table">
+        <tbody>
+          <tr><td class="info-table__key">Name</td><td id="ds-name">—</td></tr>
+          <tr><td class="info-table__key">Format</td><td id="ds-type">—</td></tr>
+          <tr><td class="info-table__key">Rows</td><td id="ds-rows">—</td></tr>
+          <tr><td class="info-table__key">Columns</td><td id="ds-cols">—</td></tr>
+          <tr><td class="info-table__key">Memory</td><td id="ds-mem">—</td></tr>
+          <tr><td class="info-table__key">Missing Values</td><td id="ds-missing">—</td></tr>
+          <tr><td class="info-table__key">Last Modified</td><td id="ds-modified">—</td></tr>
+          <tr><td class="info-table__key">Source</td><td id="ds-source">—</td></tr>
+        </tbody>
+      </table>
+      <div class="col-tags" id="col-tags"></div>
+    </div>
+
+  </section>
+
+  <!-- ════════ MODEL ════════ -->
+  <section class="section" id="section-model">
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Model Configuration</h2>
+        <button class="btn btn--primary btn--sm" id="btn-retrain">
+          <i class="fa-solid fa-bolt"></i> Retrain
+        </button>
+      </div>
+      <table class="info-table">
+        <tbody>
+          <tr><td class="info-table__key">Algorithm</td><td>RandomForest</td></tr>
+          <tr><td class="info-table__key">Task Type</td><td id="m-task">—</td></tr>
+          <tr><td class="info-table__key">Target Column</td><td id="m-target">—</td></tr>
+          <tr><td class="info-table__key">Feature Count</td><td id="m-feat-count">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card__header"><h2 class="card__title">Performance Metrics</h2></div>
+        <div id="metrics-list"></div>
+      </div>
+      <div class="card">
+        <div class="card__header"><h2 class="card__title">Input Features</h2></div>
+        <div class="col-tags" id="feature-tags"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__header"><h2 class="card__title">Feature Importance</h2></div>
+      <div class="chart-box" id="wrap-fi"><div class="skeleton-chart"></div></div>
+    </div>
+  </section>
+
+  <!-- ════════ PREDICT ════════ -->
+  <section class="section" id="section-predict">
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Prediction</h2>
+        <div style="display:flex;gap:.5rem;">
+          <button class="btn btn--outline btn--sm" id="btn-sample">
+            <i class="fa-solid fa-shuffle"></i> Sample
+          </button>
+          <button class="btn btn--outline btn--sm" id="btn-clear-form">
+            <i class="fa-solid fa-xmark"></i> Clear
+          </button>
+        </div>
+      </div>
+      <form id="predict-form" autocomplete="off">
+        <div class="form-grid" id="form-fields">
+          <div class="skeleton" style="height:56px;border-radius:6px;"></div>
+          <div class="skeleton" style="height:56px;border-radius:6px;"></div>
+          <div class="skeleton" style="height:56px;border-radius:6px;"></div>
+        </div>
+        <div style="margin-top:1.25rem;">
+          <button type="submit" class="btn btn--primary" id="btn-predict">
+            <i class="fa-solid fa-bolt"></i> Run Prediction
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card result-card hidden" id="result-card">
+      <div class="card__header">
+        <h2 class="card__title">Result</h2>
+        <span class="badge badge--blue" id="result-target-badge">—</span>
+      </div>
+      <div class="result-value" id="result-value">—</div>
+      <div class="result-proba" id="result-proba"></div>
+    </div>
+  </section>
+
+  <!-- ════════ CHARTS ════════ -->
+  <section class="section" id="section-charts">
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Feature Correlation Heatmap</h2>
+        <button class="btn btn--outline btn--sm" id="btn-regen-all">
+          <i class="fa-solid fa-arrows-rotate"></i> Regenerate
+        </button>
+      </div>
+      <div class="chart-box chart-box--lg" id="wrap-heatmap-full">
+        <div class="skeleton-chart"></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card__header"><h2 class="card__title">Target Distribution</h2></div>
+        <div class="chart-box" id="wrap-dist-full"><div class="skeleton-chart"></div></div>
+      </div>
+      <div class="card">
+        <div class="card__header"><h2 class="card__title">Feature Importance</h2></div>
+        <div class="chart-box" id="wrap-fi-full"><div class="skeleton-chart"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ LOGS ════════ -->
+  <section class="section" id="section-logs">
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Application Logs</h2>
+        <div style="display:flex;gap:.5rem;align-items:center;">
+          <input class="search-box" type="text" id="log-search" placeholder="Search…">
+          <button class="btn-icon" id="btn-refresh-logs"><i class="fa-solid fa-arrows-rotate"></i></button>
+          <button class="btn-icon" id="btn-scroll-bottom"><i class="fa-solid fa-angles-down"></i></button>
+        </div>
+      </div>
+      <div class="log-console" id="log-console"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── TOASTS ── -->
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='js/pro.js') }}"></script>
+</body>
+</html>
